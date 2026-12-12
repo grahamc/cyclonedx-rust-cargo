@@ -104,6 +104,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The 1.7 crypto `algorithmFamily` and `ellipticCurve` are now validated
   against the CycloneDX cryptography registry (`cryptography-
   defs.schema.json`).
+- An organizational entity `bom-ref` now fails validation before spec version
+  1.5, where the schema does not have it.
 
 ## 0.9.0 - 2026-11-06
 
