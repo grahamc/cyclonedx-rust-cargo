@@ -145,6 +145,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `models::release_notes` types. Release notes were not modeled at all, so
   they were silently dropped from every component when reading JSON or XML.
   **Breaking:** `Component` has a new `release_notes` field.
+- Services now support `releaseNotes` (1.4 and later); they were silently
+  dropped. **Breaking:** `Service` has a new `release_notes` field.
 
 ## 0.9.0 - 2026-11-06
 
