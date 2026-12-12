@@ -129,6 +129,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   losing the second arm's properties.
 - An IKEv2 transform list that mixes references and structured transforms now
   fails validation; the 1.7 schema allows a list of one or the other.
+- Component `data` is now a list, as in the schema (an array in JSON, a
+  repeated `<data>` element in XML). It was modeled as a single object, so
+  schema-conformant documents failed to parse, including the upstream `valid-
+  component-data` examples. **Breaking:** `Component::data` is now
+  `Option<Vec<ComponentData>>`.
 
 ## 0.9.0 - 2026-11-06
 
