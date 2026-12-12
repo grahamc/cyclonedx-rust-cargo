@@ -106,6 +106,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   defs.schema.json`).
 - An organizational entity `bom-ref` now fails validation before spec version
   1.5, where the schema does not have it.
+- An affirmation signatory with a signature and also both an organization and
+  an external reference now fails validation, since it matches both arms of
+  the schema's `oneOf`.
 
 ## 0.9.0 - 2026-11-06
 
