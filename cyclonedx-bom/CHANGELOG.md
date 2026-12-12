@@ -172,6 +172,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ScoreMethod::Other`), unknown score methods are now rejected in 1.6 and
   1.7, and `CVSSv4` and `SSVC` are rejected before 1.5. **Breaking:**
   `ScoreMethod` has a new `Other` variant.
+- Hash algorithms `Streebog-256` and `Streebog-512` (1.7) are now supported.
+  They used to fail validation as unknown algorithms. **Breaking:**
+  `HashAlgorithm` has new variants.
 
 ## 0.9.0 - 2026-11-06
 
