@@ -81,6 +81,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Composition aggregate validation now rejects
   `incomplete_first_party_proprietary_only` before 1.5 and rejects unknown
   aggregates in 1.6 and 1.7.
+- External reference types are now checked against the spec version, for
+  example `release-notes` needs 1.4, `model-card` 1.5, `rfc-9116` 1.6 and
+  `patent` 1.7.
 
 ## 0.9.0 - 2026-11-06
 
