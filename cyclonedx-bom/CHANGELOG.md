@@ -84,6 +84,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - External reference types are now checked against the spec version, for
   example `release-notes` needs 1.4, `model-card` 1.5, `rfc-9116` 1.6 and
   `patent` 1.7.
+- Multi-line component `description` and `copyright`, service `description`,
+  issue `description` and commit `message` no longer fail validation. These
+  are free text: JSON allows any string, and XML normalizes the line breaks
+  rather than rejecting them. The upstream `valid-license-expression-with-
+  text-1.7` example now validates.
 
 ## 0.9.0 - 2026-11-06
 
