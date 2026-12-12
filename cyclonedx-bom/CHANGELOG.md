@@ -147,6 +147,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **Breaking:** `Component` has a new `release_notes` field.
 - Services now support `releaseNotes` (1.4 and later); they were silently
   dropped. **Breaking:** `Service` has a new `release_notes` field.
+- JSON signatures now keep the JSF signer fields `keyId`, `publicKey`,
+  `certificatePath` and `excludes`. Only `algorithm` and `value` were modeled,
+  so the rest were silently dropped and signatures could no longer be verified
+  after a round trip. **Breaking:** `Signer` has new fields, and there are new
+  `PublicKey` and `KeyType` types.
 
 ## 0.9.0 - 2026-11-06
 
