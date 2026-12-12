@@ -175,6 +175,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hash algorithms `Streebog-256` and `Streebog-512` (1.7) are now supported.
   They used to fail validation as unknown algorithms. **Breaking:**
   `HashAlgorithm` has new variants.
+- Evidence `confidence` values are now stored as `f64`, so confidences with
+  more than about seven significant digits are no longer rounded, and NaN now
+  fails validation. `ConfidenceScore::from_f64` and `to_f64` were added;
+  `ConfidenceScore::new(0.1)` still gives exactly `0.1`. **Breaking:** the
+  public field of `ConfidenceScore` is now an `OrderedFloat<f64>`.
 
 ## 0.9.0 - 2026-11-06
 
