@@ -138,6 +138,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   It was a single string, so schema-conformant documents failed to parse and
   repeated XML elements kept only the last one. **Breaking:**
   `ComponentData::sensitive_data` is now `Option<Vec<String>>`.
+- Component evidence identities now support the `omniborId` and `swhid` fields
+  added in 1.6. They failed validation, and they (and any other unrecognized
+  field) were written back as the literal string `"unknown"`.
 
 ## 0.9.0 - 2026-11-06
 
