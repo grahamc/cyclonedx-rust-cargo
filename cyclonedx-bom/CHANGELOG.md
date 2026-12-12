@@ -64,6 +64,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   neither, is now rejected when parsing JSON instead of silently keeping just
   one. An `UndefinedVersionRange` no longer leaks an internal
   `undefinedVersionRange` key into JSON output.
+- Vulnerability rating scores are now stored as `f64`, so scores with more
+  than about seven significant digits are no longer rounded.
+  `Score::from_f64`, `Score::to_f64` and `From<f64>`/`Into<f64>` were added;
+  `Score::from_f32(9.8)` still gives exactly `9.8`.
 
 ## 0.9.0 - 2026-11-06
 
