@@ -92,6 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - URLs are now validated as IRI references, as every schema version specifies
   (`format: iri-reference`), so URLs with non-ASCII characters no longer fail
   validation.
+- Line-wrapped base64 attachment content (whitespace between characters, as in
+  MIME or PEM) no longer fails validation.
 
 ## 0.9.0 - 2026-11-06
 
