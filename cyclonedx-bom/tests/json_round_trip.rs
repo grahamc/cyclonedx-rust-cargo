@@ -714,3 +714,24 @@ fn component_authors_are_written_as_author_before_1_6() {
         assert!(out["components"][0]["author"].is_string(), "{version}");
     }
 }
+
+#[test]
+fn deprecated_single_identity_object_is_written_as_a_list() {
+    let identity = json!({ "field": "purl", "confidence": 1.0 });
+    for version in [SpecVersion::V1_6, SpecVersion::V1_7] {
+        let component = |identity: Value| {
+            json!({
+                "components": [{
+                    "type": "library",
+                    "name": "library",
+                    "evidence": { "identity": identity }
+                }]
+            })
+        };
+        assert_rewrite(
+            version,
+            component(identity.clone()),
+            component(json!([identity.clone()])),
+        );
+    }
+}
