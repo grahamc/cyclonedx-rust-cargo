@@ -89,6 +89,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are free text: JSON allows any string, and XML normalizes the line breaks
   rather than rejecting them. The upstream `valid-license-expression-with-
   text-1.7` example now validates.
+- URLs are now validated as IRI references, as every schema version specifies
+  (`format: iri-reference`), so URLs with non-ASCII characters no longer fail
+  validation.
 
 ## 0.9.0 - 2026-11-06
 
