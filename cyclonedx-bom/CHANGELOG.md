@@ -124,6 +124,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `resource`, `parameters` (inputs only), `environmentVars` and `data`, as the
   schema's `oneOf` requires. JSON with several used to keep the first and
   silently drop the rest.
+- A 1.7 certificate state or certificate extension that mixes properties of
+  both `oneOf` arms is now rejected when parsing JSON instead of silently
+  losing the second arm's properties.
 
 ## 0.9.0 - 2026-11-06
 
