@@ -99,6 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   characters long.
 - A BOM `version` of 0 now fails validation for spec version 1.5 and later,
   whose schemas require a minimum of 1.
+- Vulnerability `rejected` timestamps, `cwes` (which start at 1) and
+  `proofOfConcept` supporting material are now validated.
 
 ## 0.9.0 - 2026-11-06
 
