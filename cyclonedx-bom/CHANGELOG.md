@@ -94,6 +94,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validation.
 - Line-wrapped base64 attachment content (whitespace between characters, as in
   MIME or PEM) no longer fails validation.
+- Component `versionRange` (1.7) is now validated: it cannot be combined with
+  `version`, it requires `isExternal: true`, and it must be 1 to 4096
+  characters long.
 
 ## 0.9.0 - 2026-11-06
 
