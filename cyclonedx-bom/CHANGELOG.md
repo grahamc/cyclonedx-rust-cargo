@@ -134,6 +134,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   schema-conformant documents failed to parse, including the upstream `valid-
   component-data` examples. **Breaking:** `Component::data` is now
   `Option<Vec<ComponentData>>`.
+- Component data `sensitiveData` is now a list of strings, as in the schema.
+  It was a single string, so schema-conformant documents failed to parse and
+  repeated XML elements kept only the last one. **Breaking:**
+  `ComponentData::sensitive_data` is now `Option<Vec<String>>`.
 
 ## 0.9.0 - 2026-11-06
 
