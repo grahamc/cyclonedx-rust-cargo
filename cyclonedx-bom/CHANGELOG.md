@@ -60,6 +60,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A license choice with both `license` and `expression` is now rejected when
   parsing JSON. The schema forbids it in every version; it used to be read as
   the expression, silently dropping the license.
+- A vulnerability affected version with both `version` and `range`, or with
+  neither, is now rejected when parsing JSON instead of silently keeping just
+  one. An `UndefinedVersionRange` no longer leaks an internal
+  `undefinedVersionRange` key into JSON output.
 
 ## 0.9.0 - 2026-11-06
 
