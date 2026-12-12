@@ -861,6 +861,29 @@ fn json_schema_keyword_follows_the_written_version() {
 }
 
 #[test]
+fn volume_without_mode_is_written_without_mode() {
+    for version in V1_5_AND_LATER {
+        assert_round_trip(
+            version,
+            json!({
+                "formulation": [{
+                    "bom-ref": "formula",
+                    "workflows": [{
+                        "bom-ref": "workflow",
+                        "uid": "workflow",
+                        "taskTypes": ["build"],
+                        "workspaces": [
+                            { "bom-ref": "ws-1", "uid": "ws-1", "volume": { "name": "no-mode" } },
+                            { "bom-ref": "ws-2", "uid": "ws-2", "volume": { "name": "block", "mode": "block" } }
+                        ]
+                    }]
+                }]
+            }),
+        );
+    }
+}
+
+#[test]
 fn component_authors_are_written_as_author_before_1_6() {
     use cyclonedx_bom::validation::Validate;
 

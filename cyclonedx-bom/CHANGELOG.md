@@ -192,6 +192,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   written (1.4 and 1.5 accept only their own URL), it is left out for 1.3, and
   any other value is kept for 1.6 and later. **Breaking:** `Bom` has a new
   public field.
+- A workspace volume with no `mode` is now written without one, instead of
+  gaining `"mode": "filesystem"`. **Breaking:** `Volume::mode` is now
+  `Option<Mode>`.
 
 ## 0.9.0 - 2026-11-06
 
