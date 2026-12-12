@@ -109,6 +109,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An affirmation signatory with a signature and also both an organization and
   an external reference now fails validation, since it matches both arms of
   the schema's `oneOf`.
+- Validation now reports fields set for a spec version that does not have
+  them, under a `spec_version` entry. That covers root, metadata, component
+  and service fields added in 1.4 through 1.7, for example `citations` (1.7),
+  component `tags` (1.6) or service `trustZone` (1.5). Writing such a BOM
+  leaves those fields out, which used to happen silently.
 
 ## 0.9.0 - 2026-11-06
 
