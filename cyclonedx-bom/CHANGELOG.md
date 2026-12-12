@@ -168,6 +168,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   provider, negative or non-finite measures, and environmental considerations
   before 1.6. Component validation now descends into model cards, and model
   card `properties` are now read from XML.
+- Score method `other` is now accepted in every spec version (new
+  `ScoreMethod::Other`), unknown score methods are now rejected in 1.6 and
+  1.7, and `CVSSv4` and `SSVC` are rejected before 1.5. **Breaking:**
+  `ScoreMethod` has a new `Other` variant.
 
 ## 0.9.0 - 2026-11-06
 
