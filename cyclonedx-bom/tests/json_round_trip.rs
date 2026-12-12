@@ -761,6 +761,26 @@ fn identity_for(version: SpecVersion) -> Value {
 }
 
 #[test]
+fn declaration_scores_keep_full_precision() {
+    for version in [SpecVersion::V1_6, SpecVersion::V1_7] {
+        assert_round_trip(
+            version,
+            json!({
+                "declarations": {
+                    "attestations": [{
+                        "map": [{
+                            "requirement": "requirement-1",
+                            "conformance": { "score": 0.123456789, "rationale": "r" },
+                            "confidence": { "score": 0.987654321, "rationale": "r" }
+                        }]
+                    }]
+                }
+            }),
+        );
+    }
+}
+
+#[test]
 fn component_authors_are_written_as_author_before_1_6() {
     use cyclonedx_bom::validation::Validate;
 

@@ -180,6 +180,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fails validation. `ConfidenceScore::from_f64` and `to_f64` were added;
   `ConfidenceScore::new(0.1)` still gives exactly `0.1`. **Breaking:** the
   public field of `ConfidenceScore` is now an `OrderedFloat<f64>`.
+- Declarations conformance and confidence scores are now read and written as
+  `f64` too, so they keep full precision.
 
 ## 0.9.0 - 2026-11-06
 
