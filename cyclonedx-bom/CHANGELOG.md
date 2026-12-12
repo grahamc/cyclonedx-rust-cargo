@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `source` and `destination` (1.5 and later). Only `flow` and `classification`
   survived reading, because the legacy classification form was tried first and
   matched every entry.
+- A license choice with both `license` and `expression` is now rejected when
+  parsing JSON. The schema forbids it in every version; it used to be read as
+  the expression, silently dropping the license.
 
 ## 0.9.0 - 2026-11-06
 
