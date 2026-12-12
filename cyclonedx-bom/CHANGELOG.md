@@ -195,6 +195,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A workspace volume with no `mode` is now written without one, instead of
   gaining `"mode": "filesystem"`. **Breaking:** `Volume::mode` is now
   `Option<Mode>`.
+- A JSON property with no `value` is now written back without one, instead of
+  gaining `"value": ""`. **Breaking:** `Property::value` is now
+  `Option<NormalizedString>`; `Property::new` still sets it. XML properties
+  are unchanged and always read with a value.
 
 ## 0.9.0 - 2026-11-06
 
