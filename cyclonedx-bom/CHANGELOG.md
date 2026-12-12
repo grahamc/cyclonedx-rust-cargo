@@ -156,6 +156,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `PostalAddress` type. It was not modeled, so manufacturer, supplier and
   other organization addresses were silently dropped. **Breaking:**
   `OrganizationalEntity` has a new `address` field.
+- Model card `considerations` are now read and written instead of being
+  silently dropped. That covers users, use cases, technical limitations,
+  performance tradeoffs, ethical considerations (`Risk`) and fairness
+  assessments from 1.5, and 1.6 `environmentalConsiderations` with energy
+  consumptions, energy providers and energy/CO2 measures. The new types are
+  `EnvironmentalConsiderations`, `EnergyConsumption`, `EnergyProvider`,
+  `EnergyMeasure` and `Co2Measure`, plus the `EnergyActivity`, `EnergySource`,
+  `EnergyUnit` and `Co2Unit` enums, in both JSON and XML. Validation rejects
+  unknown activities, sources and units, energy consumptions without a
+  provider, negative or non-finite measures, and environmental considerations
+  before 1.6. Component validation now descends into model cards, and model
+  card `properties` are now read from XML.
 
 ## 0.9.0 - 2026-11-06
 
