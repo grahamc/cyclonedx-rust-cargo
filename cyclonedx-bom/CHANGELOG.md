@@ -141,6 +141,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component evidence identities now support the `omniborId` and `swhid` fields
   added in 1.6. They failed validation, and they (and any other unrecognized
   field) were written back as the literal string `"unknown"`.
+- Components now support `releaseNotes` (1.4 and later), with the new
+  `models::release_notes` types. Release notes were not modeled at all, so
+  they were silently dropped from every component when reading JSON or XML.
+  **Breaking:** `Component` has a new `release_notes` field.
 
 ## 0.9.0 - 2026-11-06
 
