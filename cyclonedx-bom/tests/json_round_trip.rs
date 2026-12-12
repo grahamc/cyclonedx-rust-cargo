@@ -559,3 +559,27 @@ fn multi_line_free_text_passes_validation() {
         assert!(result.passed(), "{version}: {result:?}");
     }
 }
+
+#[test]
+fn bom_version_zero_is_invalid_from_1_5() {
+    use cyclonedx_bom::validation::Validate;
+
+    for version in [
+        SpecVersion::V1_3,
+        SpecVersion::V1_4,
+        SpecVersion::V1_5,
+        SpecVersion::V1_6,
+        SpecVersion::V1_7,
+    ] {
+        let mut input = wrap(version, json!({}));
+        input["version"] = json!(0);
+        let schema_valid = validate_json_with_schema(&input, version).is_ok();
+        let bom = Bom::parse_json_value_with_version(input, version).unwrap();
+        assert_eq!(
+            bom.validate_version(version).passed(),
+            schema_valid,
+            "{version}"
+        );
+        assert_eq!(schema_valid, version < SpecVersion::V1_5, "{version}");
+    }
+}

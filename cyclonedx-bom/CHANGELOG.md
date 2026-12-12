@@ -97,6 +97,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component `versionRange` (1.7) is now validated: it cannot be combined with
   `version`, it requires `isExternal: true`, and it must be 1 to 4096
   characters long.
+- A BOM `version` of 0 now fails validation for spec version 1.5 and later,
+  whose schemas require a minimum of 1.
 
 ## 0.9.0 - 2026-11-06
 
