@@ -72,6 +72,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   components and services to the legacy tools list (vendor, name, version,
   hashes, external references), like cyclonedx-go. It used to write `"tools":
   []`.
+- `Bom::validate_version` now validates `formulation`, `annotations` and the
+  root `signature`, and metadata validation now covers `manufacturer` and
+  `lifecycles` (unknown phases are rejected). These sections were never
+  validated.
 
 ## 0.9.0 - 2026-11-06
 
