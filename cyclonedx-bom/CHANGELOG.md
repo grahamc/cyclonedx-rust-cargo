@@ -127,6 +127,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A 1.7 certificate state or certificate extension that mixes properties of
   both `oneOf` arms is now rejected when parsing JSON instead of silently
   losing the second arm's properties.
+- An IKEv2 transform list that mixes references and structured transforms now
+  fails validation; the 1.7 schema allows a list of one or the other.
 
 ## 0.9.0 - 2026-11-06
 
