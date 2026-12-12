@@ -120,6 +120,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   1.5.
 - Date-times with a lowercase `t` or `z` separator, which RFC 3339 (the JSON
   schema `date-time` format) allows, now pass validation.
+- A formulation workflow input or output must now have exactly one of
+  `resource`, `parameters` (inputs only), `environmentVars` and `data`, as the
+  schema's `oneOf` requires. JSON with several used to keep the first and
+  silently drop the rest.
 
 ## 0.9.0 - 2026-11-06
 

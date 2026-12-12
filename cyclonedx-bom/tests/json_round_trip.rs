@@ -584,6 +584,65 @@ fn bom_version_zero_is_invalid_from_1_5() {
     }
 }
 
+fn workflow_with(inputs: Value, outputs: Value) -> Value {
+    json!({
+        "formulation": [{
+            "workflows": [{
+                "bom-ref": "workflow-1",
+                "uid": "workflow-1",
+                "taskTypes": ["build"],
+                "inputs": inputs,
+                "outputs": outputs
+            }]
+        }]
+    })
+}
+
+#[test]
+fn formulation_inputs_and_outputs() {
+    for version in V1_5_AND_LATER {
+        assert_round_trip(
+            version,
+            workflow_with(
+                json!([{ "resource": { "ref": "component-1" } }, { "parameters": [{ "name": "level" }] }]),
+                json!([{ "data": { "content": "done" } }]),
+            ),
+        );
+    }
+}
+
+#[test]
+fn formulation_input_or_output_with_several_one_of_arms_is_rejected() {
+    let resource = json!({ "ref": "component-1" });
+    let data = json!({ "content": "done" });
+    for version in V1_5_AND_LATER {
+        for (inputs, outputs) in [
+            (
+                json!([{ "resource": resource, "data": data }]),
+                json!([{ "data": data }]),
+            ),
+            (
+                json!([{ "data": data }]),
+                json!([{ "resource": resource, "data": data }]),
+            ),
+            (
+                json!([{ "properties": [{ "name": "only" }] }]),
+                json!([{ "data": data }]),
+            ),
+        ] {
+            let input = wrap(version, workflow_with(inputs, outputs));
+            assert!(
+                validate_json_with_schema(&input, version).is_err(),
+                "the schema should reject this for {version}"
+            );
+            assert!(
+                Bom::parse_json_value_with_version(input, version).is_err(),
+                "an arm would be silently dropped for {version}"
+            );
+        }
+    }
+}
+
 #[test]
 fn component_authors_are_written_as_author_before_1_6() {
     use cyclonedx_bom::validation::Validate;
