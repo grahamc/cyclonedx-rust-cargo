@@ -187,6 +187,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Dependency::dependencies` and `Dependency::provides` are now
   `Option<Vec<String>>`. XML cannot express an empty list, so there an empty
   list still reads as `None`.
+- The JSON `$schema` keyword is now kept on `Bom::json_schema` and written
+  back out. A CycloneDX schema URL is updated to the spec version being
+  written (1.4 and 1.5 accept only their own URL), it is left out for 1.3, and
+  any other value is kept for 1.6 and later. **Breaking:** `Bom` has a new
+  public field.
 
 ## 0.9.0 - 2026-11-06
 
