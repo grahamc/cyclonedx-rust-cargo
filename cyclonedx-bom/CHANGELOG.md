@@ -182,6 +182,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   public field of `ConfidenceScore` is now an `OrderedFloat<f64>`.
 - Declarations conformance and confidence scores are now read and written as
   `f64` too, so they keep full precision.
+- An empty `dependsOn: []` or `provides: []` is now kept when reading and
+  writing JSON instead of being dropped. **Breaking:**
+  `Dependency::dependencies` and `Dependency::provides` are now
+  `Option<Vec<String>>`. XML cannot express an empty list, so there an empty
+  list still reads as `None`.
 
 ## 0.9.0 - 2026-11-06
 
