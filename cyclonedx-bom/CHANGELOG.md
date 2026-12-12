@@ -114,6 +114,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and service fields added in 1.4 through 1.7, for example `citations` (1.7),
   component `tags` (1.6) or service `trustZone` (1.5). Writing such a BOM
   leaves those fields out, which used to happen silently.
+- Component `authors` no longer fails validation before spec version 1.6. It
+  is written as the legacy `author` string there, so nothing is lost; flagging
+  it made `cargo cyclonedx` panic in debug builds for spec versions 1.3 to
+  1.5.
 
 ## 0.9.0 - 2026-11-06
 

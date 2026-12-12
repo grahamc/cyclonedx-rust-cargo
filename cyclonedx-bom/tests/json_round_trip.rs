@@ -583,3 +583,29 @@ fn bom_version_zero_is_invalid_from_1_5() {
         assert_eq!(schema_valid, version < SpecVersion::V1_5, "{version}");
     }
 }
+
+#[test]
+fn component_authors_are_written_as_author_before_1_6() {
+    use cyclonedx_bom::validation::Validate;
+
+    let input = wrap(
+        SpecVersion::V1_6,
+        json!({
+            "components": [{
+                "type": "library",
+                "name": "library",
+                "version": "1.0.0",
+                "authors": [{ "name": "Alice" }, { "name": "Bob", "email": "bob@example.com" }]
+            }]
+        }),
+    );
+    let bom = Bom::parse_json_value_with_version(input, SpecVersion::V1_6).unwrap();
+    for version in [SpecVersion::V1_3, SpecVersion::V1_4, SpecVersion::V1_5] {
+        assert!(bom.clone().validate_version(version).passed(), "{version}");
+        let mut out = Vec::new();
+        bom.clone().output_as_json(&mut out, version).unwrap();
+        let out: Value = serde_json::from_slice(&out).unwrap();
+        validate_json_with_schema(&out, version).unwrap();
+        assert!(out["components"][0]["author"].is_string(), "{version}");
+    }
+}
