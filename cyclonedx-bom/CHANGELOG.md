@@ -152,6 +152,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so the rest were silently dropped and signatures could no longer be verified
   after a round trip. **Breaking:** `Signer` has new fields, and there are new
   `PublicKey` and `KeyType` types.
+- Organizational entities now support `address` (1.6 and later), with a new
+  `PostalAddress` type. It was not modeled, so manufacturer, supplier and
+  other organization addresses were silently dropped. **Breaking:**
+  `OrganizationalEntity` has a new `address` field.
 
 ## 0.9.0 - 2026-11-06
 
